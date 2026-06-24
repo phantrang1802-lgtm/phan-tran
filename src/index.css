@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Redefine amber colors to match Sophisticated Dark Solar Orange #F27D26 */
+  --color-amber-50: #fff4ed;
+  --color-amber-100: #ffe6d5;
+  --color-amber-200: #ffcca9;
+  --color-amber-300: #ffa571;
+  --color-amber-400: #ff7836;
+  --color-amber-500: #F27D26;
+  --color-amber-600: #df5813;
+  --color-amber-700: #b94011;
+  --color-amber-800: #933314;
+  --color-amber-900: #772b14;
+  --color-amber-950: #401307;
+
+  /* Redefine zinc colors to create the ultimate deep pitch black #0a0a0a theme */
+  --color-zinc-950: #0a0a0a;
+  --color-zinc-900: #121212;
+  --color-zinc-850: #1a1a1a;
+  --color-zinc-800: #222222;
+  --color-zinc-700: #333333;
+  --color-zinc-600: #4a4a4a;
+  --color-zinc-500: #737373;
+  --color-zinc-400: #a3a3a3;
+  --color-zinc-300: #d4d4d4;
+  --color-zinc-200: #e5e5e5;
+  --color-zinc-100: #f5f5f5;
+}
+
+/* Sophisticated Dark Global Styles */
+body {
+  background-color: #0a0a0a;
+  color: #f5f5f5;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Custom micro-animations and scrollbar overrides */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F27D26;
+}
+
+/* Class-based theme highlights */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(242, 125, 38, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}

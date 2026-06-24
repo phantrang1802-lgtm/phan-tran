@@ -1,0 +1,6 @@
+{
+  "name": "Dự án chế tạo Robot Wall-E",
+  "description": "Trang web giới thiệu và tùy biến dự án chế tạo robot Wall-E học đường với mô hình 3D, quy trình và chatbot hỗ trợ AI",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
