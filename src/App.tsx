@@ -41,10 +41,20 @@ export default function App() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        // Fallback for missing images in old storage
-        if (!parsed.imageUrlFinished) parsed.imageUrlFinished = defaultProjectData.imageUrlFinished;
-        if (!parsed.imageUrlAssembly) parsed.imageUrlAssembly = defaultProjectData.imageUrlAssembly;
-        return parsed;
+        // Merge with defaultProjectData to ensure new fields are populated if they don't exist in saved local storage
+        const merged = { ...defaultProjectData, ...parsed };
+        if (!merged.imageUrlFinished) merged.imageUrlFinished = defaultProjectData.imageUrlFinished;
+        if (!merged.imageUrlAssembly) merged.imageUrlAssembly = defaultProjectData.imageUrlAssembly;
+        if (!merged.rolesAssignment || !Array.isArray(merged.rolesAssignment)) {
+          merged.rolesAssignment = defaultProjectData.rolesAssignment;
+        }
+        if (!merged.members || !Array.isArray(merged.members)) {
+          merged.members = defaultProjectData.members;
+        }
+        if (!merged.steps || !Array.isArray(merged.steps)) {
+          merged.steps = defaultProjectData.steps;
+        }
+        return merged;
       } catch (e) {
         return defaultProjectData;
       }
@@ -63,7 +73,10 @@ export default function App() {
   const [feedbacks, setFeedbacks] = useState<Array<{ name: string; class: string; score: number; comment: string; date: string }>>(() => {
     const saved = localStorage.getItem('walle_feedbacks');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return []; }
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (e) { }
     }
     return [
       { name: "Thầy Nguyễn Văn Thành", class: "Giáo viên STEM", score: 5, comment: "Dự án rất xuất sắc! Việc kết hợp in 3D và vật liệu tái chế cùng mạch cảm biến siêu âm hoạt động cực kỳ mượt mà. Đánh giá 10 điểm tuyệt đối cho cả nhóm!", date: "2026-06-23" },
@@ -1229,7 +1242,7 @@ export default function App() {
                     <div className={`max-w-[85%] rounded-xl p-3 text-xs md:text-sm leading-relaxed ${
                       msg.role === 'user' 
                         ? 'bg-amber-500 text-black font-semibold rounded-br-none' 
-                        : 'bg-zinc-900 border border-zinc-855 text-zinc-200 rounded-bl-none'
+                        : 'bg-zinc-900 border border-zinc-850 text-zinc-200 rounded-bl-none'
                     }`}>
                       {msg.role === 'model' ? (
                         <div className="whitespace-pre-line prose prose-invert prose-xs">
@@ -1244,7 +1257,7 @@ export default function App() {
 
                 {isChatLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-zinc-900 border border-zinc-855 text-zinc-200 rounded-xl rounded-bl-none p-3.5 flex items-center gap-2 text-xs">
+                    <div className="bg-zinc-900 border border-zinc-850 text-zinc-200 rounded-xl rounded-bl-none p-3.5 flex items-center gap-2 text-xs">
                       <span className="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce delay-100" />
                       <span className="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce delay-200" />
                       <span className="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full animate-bounce delay-300" />
